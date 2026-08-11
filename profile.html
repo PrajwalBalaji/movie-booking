@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Movie Profile Popup</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+    background:#0f172a;
+    display:flex;
+    justify-content:flex-end;
+    padding:40px;
+}
+
+/* Profile Popup */
+.profile-popup{
+    width:320px;
+    background:#1e293b;
+    border-radius:15px;
+    overflow:hidden;
+    color:white;
+    box-shadow:0 10px 25px rgba(0,0,0,.5);
+}
+
+/* Top Section */
+.profile-header{
+    background:linear-gradient(135deg,#ef4444,#b91c1c);
+    text-align:center;
+    padding:25px;
+}
+
+.profile-header img{
+    width:90px;
+    height:90px;
+    border-radius:50%;
+    border:4px solid white;
+    object-fit:cover;
+}
+
+.profile-header h2{
+    margin-top:10px;
+    font-size:22px;
+}
+
+.profile-header p{
+    color:#f1f5f9;
+    font-size:14px;
+}
+
+/* Stats */
+.stats{
+    display:flex;
+    justify-content:space-around;
+    padding:18px;
+    border-bottom:1px solid rgba(255,255,255,.1);
+}
+
+.stat{
+    text-align:center;
+}
+
+.stat h3{
+    color:#ef4444;
+    font-size:22px;
+}
+
+.stat span{
+    font-size:13px;
+    color:#cbd5e1;
+}
+
+/* Menu */
+.menu{
+    padding:10px 0;
+}
+
+.menu a{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:14px 22px;
+    text-decoration:none;
+    color:white;
+    transition:.3s;
+}
+
+.menu a:hover{
+    background:#334155;
+}
+
+.logout{
+    color:#ffffff !important;
+}
+
+/* Icons */
+.icon{
+    font-size:18px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="profile-popup">
+
+    <div class="profile-header">
+        <img src="https://i.pravatar.cc/150?img=12">
+        <h2>Prajwal Balaji</h2>
+        <p>Premium Member</p>
+    </div>
+
+    <div class="menu">
+
+        <a href="#">
+            <span>👤 My Profile</span>
+            <span class="icon">›</span>
+        </a>
+
+        <a href="#">
+            <span>💳 Subscription</span>
+            <span class="icon">›</span>
+        </a>
+
+        <a href="#">
+            <span>⚙️ Settings</span>
+            <span class="icon">›</span>
+        </a>
+
+        <a href="#" class="logout">
+            <span>🚪 Logout</span>
+            <span class="icon">›</span>
+        </a>
+
+    </div>
+
+</div>
+
+</body>
+</html>

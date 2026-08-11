@@ -1,0 +1,3371 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>MovieBook - Movie Ticket Booking</title>
+
+    <!-- Bootstrap Icons -->
+    <link
+        rel="stylesheet"
+        href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    >
+
+    <style>
+
+        /* =====================================================
+           GLOBAL
+        ===================================================== */
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+
+        html,
+        body {
+            width: 100%;
+            min-height: 100%;
+        }
+
+        body {
+            background: #0f172a;
+            color: white;
+        }
+
+        button,
+        input {
+            font-family: inherit;
+        }
+
+
+        /* =====================================================
+           PAGE CONTROL
+        ===================================================== */
+
+        .page {
+            display: none;
+            min-height: 100vh;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+
+        /* =====================================================
+           REGISTRATION / LOGIN BACKGROUND
+        ===================================================== */
+
+        .auth-page {
+
+            min-height: 100vh;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+            background:
+
+                linear-gradient(
+                    rgba(0, 0, 0, 0.72),
+                    rgba(0, 0, 0, 0.82)
+                ),
+
+                url("https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1600");
+
+            background-size: cover;
+
+            background-position: center;
+
+            background-repeat: no-repeat;
+        }
+
+
+        /* =====================================================
+           AUTH BOX
+        ===================================================== */
+
+        .auth-box {
+
+            width: 600px;
+
+            max-width: 100%;
+
+            padding: 28px 30px;
+
+            background: rgba(20, 20, 20, 0.96);
+
+            border: 1px solid rgba(255, 255, 255, 0.15);
+
+            border-radius: 12px;
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.7);
+        }
+
+
+        .auth-box h1 {
+
+            text-align: center;
+
+            margin-bottom: 5px;
+
+            font-size: 27px;
+        }
+
+
+        .auth-box h1 span {
+
+            color: #e50914;
+        }
+
+
+        .auth-subtitle {
+
+            text-align: center;
+
+            color: #aaa;
+
+            margin-bottom: 20px;
+
+            font-size: 13px;
+        }
+
+
+        .login-heading {
+
+            text-align: center;
+
+            margin-bottom: 20px;
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           INPUT GROUP
+        ===================================================== */
+
+        .input-group {
+
+            margin-bottom: 13px;
+        }
+
+
+        .input-group label {
+
+            display: block;
+
+            margin-bottom: 5px;
+
+            font-size: 13px;
+
+            color: #ddd;
+        }
+
+
+        .input-group input {
+
+            width: 100%;
+
+            height: 40px;
+
+            padding: 10px;
+
+            background: #252525;
+
+            color: white;
+
+            border: 1px solid #444;
+
+            border-radius: 6px;
+
+            outline: none;
+
+            font-size: 14px;
+        }
+
+
+        .input-group input:focus {
+
+            border-color: #e50914;
+
+            box-shadow:
+                0 0 5px rgba(229, 9, 20, 0.4);
+        }
+
+
+        /* =====================================================
+           PASSWORD
+        ===================================================== */
+
+        .password-box {
+
+            position: relative;
+        }
+
+
+        .password-box input {
+
+            padding-right: 55px;
+        }
+
+
+        .show-password {
+
+            position: absolute;
+
+            right: 10px;
+
+            top: 50%;
+
+            transform: translateY(-50%);
+
+            background: none;
+
+            border: none;
+
+            color: #aaa;
+
+            cursor: pointer;
+
+            font-size: 12px;
+        }
+
+
+        .show-password:hover {
+
+            color: white;
+        }
+
+
+        /* =====================================================
+           TERMS
+        ===================================================== */
+
+        .terms {
+
+            display: flex;
+
+            align-items: flex-start;
+
+            gap: 7px;
+
+            margin: 10px 0;
+
+            color: #aaa;
+
+            font-size: 11px;
+
+            line-height: 15px;
+        }
+
+
+        .terms input {
+
+            margin-top: 2px;
+
+            cursor: pointer;
+        }
+
+
+        .terms a {
+
+            color: #e50914;
+
+            text-decoration: none;
+        }
+
+
+        .terms a:hover {
+
+            text-decoration: underline;
+        }
+
+
+        /* =====================================================
+           AUTH BUTTON
+        ===================================================== */
+
+        .auth-btn {
+
+            width: 100%;
+
+            height: 40px;
+
+            background: #e50914;
+
+            color: white;
+
+            border: none;
+
+            border-radius: 6px;
+
+            font-size: 15px;
+
+            font-weight: bold;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .auth-btn:hover {
+
+            background: #b20710;
+        }
+
+
+        /* =====================================================
+           AUTH LINK
+        ===================================================== */
+
+        .auth-link {
+
+            text-align: center;
+
+            margin-top: 14px;
+
+            color: #aaa;
+
+            font-size: 12px;
+        }
+
+
+        .auth-link a {
+
+            color: #e50914;
+
+            text-decoration: none;
+
+            font-weight: bold;
+
+            cursor: pointer;
+        }
+
+
+        .auth-link a:hover {
+
+            color: #b20710;
+
+            text-decoration: underline;
+        }
+
+
+        /* =====================================================
+           POPUP
+        ===================================================== */
+
+        .popup {
+
+            position: fixed;
+
+            inset: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: rgba(0, 0, 0, 0.65);
+
+            display: none;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 20px;
+
+            z-index: 5000;
+        }
+
+
+        .popup.show {
+
+            display: flex;
+        }
+
+
+        .popup-content {
+
+            width: 380px;
+
+            max-width: 100%;
+
+            background: white;
+
+            color: #111;
+
+            border-radius: 15px;
+
+            padding: 30px;
+
+            text-align: center;
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.5);
+        }
+
+
+        .popup-content h1 {
+
+            margin-bottom: 12px;
+
+            font-size: 25px;
+        }
+
+
+        .popup-content p {
+
+            margin: 8px 0;
+
+            color: #555;
+
+            font-size: 14px;
+        }
+
+
+        .icon {
+
+            width: 65px;
+
+            height: 65px;
+
+            border-radius: 50%;
+
+            margin: 0 auto 15px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+
+            font-size: 32px;
+
+            font-weight: bold;
+        }
+
+
+        .icon.success {
+
+            background: #dcfce7;
+
+            color: #16a34a;
+        }
+
+
+        .icon.fail {
+
+            background: #fee2e2;
+
+            color: #dc2626;
+        }
+
+
+        .popup-btn {
+
+            margin-top: 20px;
+
+            padding: 10px 25px;
+
+            border: none;
+
+            background: #e50914;
+
+            color: white;
+
+            border-radius: 6px;
+
+            cursor: pointer;
+
+            font-weight: bold;
+        }
+
+
+        .popup-btn:hover {
+
+            background: #b20710;
+        }
+
+
+        /* =====================================================
+           DASHBOARD
+        ===================================================== */
+
+        #dashboardPage {
+
+            background: #0f172a;
+
+            min-height: 100vh;
+        }
+
+
+        /* =====================================================
+           NAVBAR
+        ===================================================== */
+
+        nav {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 18px 50px;
+
+            background: #1e293b;
+        }
+
+
+        .logo {
+
+            font-size: 28px;
+
+            font-weight: bold;
+
+            color: #ff4444;
+        }
+
+
+        /* =====================================================
+           PROFILE CONTAINER
+        ===================================================== */
+
+        .profile-container {
+
+            position: relative;
+
+            display: inline-block;
+        }
+
+
+        .profile {
+
+            background: #569ac2;
+
+            color: #050505;
+
+            width: 45px;
+
+            height: 45px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            cursor: pointer;
+
+            font-size: 22px;
+
+            display: flex;
+
+            justify-content: center;
+
+            align-items: center;
+        }
+
+
+        .profile:hover {
+
+            background: #3b82f6;
+        }
+
+
+        /* =====================================================
+           PROFILE POPUP
+        ===================================================== */
+
+        .profile-popup {
+
+            position: absolute;
+
+            top: 55px;
+
+            right: 0;
+
+            width: 320px;
+
+            background: #6d7b8f;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            display: none;
+
+            box-shadow:
+                0 12px 25px rgba(0, 0, 0, 0.4);
+
+            z-index: 2000;
+        }
+
+
+        .profile-popup.show {
+
+            display: block;
+        }
+
+
+        .profile-header {
+
+            background: #f5f4f4;
+
+            padding: 30px 20px;
+
+            text-align: center;
+
+            color: black;
+        }
+
+
+        .profile-header img {
+
+            width: 90px;
+
+            height: 90px;
+
+            border-radius: 50%;
+
+            border: 4px solid white;
+
+            object-fit: cover;
+
+            margin-bottom: 12px;
+        }
+
+
+        .profile-header h2 {
+
+            margin-bottom: 5px;
+        }
+
+
+        .profile-header p {
+
+            font-size: 14px;
+
+            color: #555;
+        }
+
+
+        /* =====================================================
+           PROFILE MENU
+        ===================================================== */
+
+        .menu a {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 18px 22px;
+
+            text-decoration: none;
+
+            color: white;
+
+            font-size: 18px;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .menu a:hover {
+
+            background: #374151;
+        }
+
+
+        .logout {
+
+            color: #ffb3b3 !important;
+        }
+
+
+        /* =====================================================
+           SETTINGS POPUP
+        ===================================================== */
+
+        .settings-popup {
+
+            position: absolute;
+
+            top: 55px;
+
+            right: 0;
+
+            width: 320px;
+
+            background: white;
+
+            color: #222;
+
+            border-radius: 18px;
+
+            overflow: hidden;
+
+            display: none;
+
+            box-shadow:
+                0 12px 25px rgba(0, 0, 0, 0.4);
+
+            z-index: 2100;
+        }
+
+
+        .settings-popup.show {
+
+            display: block;
+        }
+
+
+        .settings-header {
+
+            background: #f5f4f4;
+
+            padding: 25px 20px;
+
+            text-align: center;
+        }
+
+
+        .settings-header h2 {
+
+            color: #222;
+
+            margin-bottom: 5px;
+        }
+
+
+        .settings-header p {
+
+            color: #777;
+
+            font-size: 14px;
+        }
+
+
+        .settings-item {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 17px 20px;
+
+            border-bottom: 1px solid #ddd;
+
+            font-size: 16px;
+        }
+
+
+        .settings-item:hover {
+
+            background: #f3f3f3;
+        }
+
+
+        .settings-left {
+
+            display: flex;
+
+            align-items: center;
+
+            gap: 12px;
+        }
+
+
+        .settings-icon {
+
+            font-size: 19px;
+
+            color: #ff4444;
+        }
+
+
+        .settings-arrow {
+
+            color: #777;
+
+            font-size: 20px;
+        }
+
+
+        .settings-close {
+
+            width: 100%;
+
+            padding: 12px;
+
+            border: none;
+
+            background: #ff4444;
+
+            color: white;
+
+            font-size: 16px;
+
+            cursor: pointer;
+        }
+
+
+        /* =====================================================
+           HERO
+        ===================================================== */
+
+        .hero {
+
+            display: flex;
+
+            justify-content: space-between;
+
+            align-items: center;
+
+            padding: 40px 60px;
+        }
+
+
+        .hero h1 {
+
+            font-size: 40px;
+        }
+
+
+        .hero p {
+
+            color: #cbd5e1;
+
+            margin-top: 10px;
+        }
+
+
+        .hero button {
+
+            margin-top: 20px;
+
+            padding: 12px 25px;
+
+            border: none;
+
+            background: #ff4444;
+
+            color: white;
+
+            border-radius: 8px;
+
+            cursor: pointer;
+        }
+
+
+        .hero-right {
+
+            font-size: 18px;
+        }
+
+
+        /* =====================================================
+           MOVIE SECTION
+        ===================================================== */
+
+        .section {
+
+            padding: 40px 60px;
+        }
+
+
+        .section h2 {
+
+            margin-bottom: 20px;
+        }
+
+
+        .movies {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(4, 1fr);
+
+            gap: 20px;
+        }
+
+
+        .movie {
+
+            background: #1e293b;
+
+            border-radius: 12px;
+
+            overflow: hidden;
+        }
+
+
+        .movie img {
+
+            width: 100%;
+
+            height: 260px;
+
+            object-fit: cover;
+        }
+
+
+        .movie-info {
+
+            padding: 15px;
+        }
+
+
+        .movie h3 {
+
+            margin-bottom: 8px;
+        }
+
+
+        .movie p {
+
+            color: #cbd5e1;
+
+            margin-bottom: 10px;
+        }
+
+
+        .info-btn {
+
+            display: block;
+
+            width: 100%;
+
+            padding: 10px;
+
+            background: #ff4444;
+
+            color: white;
+
+            text-decoration: none;
+
+            text-align: center;
+
+            border-radius: 6px;
+
+            border: none;
+
+            cursor: pointer;
+
+            transition: 0.3s;
+        }
+
+
+        .info-btn:hover {
+
+            background: #d62828;
+        }
+
+
+        /* =====================================================
+           FOOTER
+        ===================================================== */
+
+        footer {
+
+            text-align: center;
+
+            padding: 20px;
+
+            background: #1e293b;
+
+            margin-top: 40px;
+
+            color: #cbd5e1;
+        }
+
+
+        /* =====================================================
+           SUBSCRIPTION
+        ===================================================== */
+
+        .subscription-popup {
+
+            position: fixed;
+
+            inset: 0;
+
+            width: 100%;
+
+            height: 100%;
+
+            background: rgba(0, 0, 0, 0.75);
+
+            display: none;
+
+            justify-content: center;
+
+            align-items: center;
+
+            padding: 15px;
+
+            z-index: 4000;
+        }
+
+
+        .subscription-popup.show {
+
+            display: flex;
+        }
+
+
+        .subscription-box {
+
+            width: 100%;
+
+            max-width: 1050px;
+
+            background: #1b2733;
+
+            border-radius: 20px;
+
+            padding: 30px 35px;
+
+            position: relative;
+
+            box-shadow:
+                0 15px 40px rgba(0, 0, 0, 0.6);
+        }
+
+
+        .subscription-close {
+
+            position: absolute;
+
+            top: 15px;
+
+            right: 18px;
+
+            width: 38px;
+
+            height: 38px;
+
+            border: none;
+
+            border-radius: 50%;
+
+            background: #334155;
+
+            color: white;
+
+            font-size: 24px;
+
+            cursor: pointer;
+        }
+
+
+        .subscription-close:hover {
+
+            background: #e63946;
+        }
+
+
+        .subscription-title {
+
+            text-align: center;
+
+            margin-bottom: 25px;
+        }
+
+
+        .subscription-title h1 {
+
+            color: #f1d85b;
+
+            font-size: 30px;
+
+            margin-bottom: 6px;
+        }
+
+
+        .subscription-title p {
+
+            color: #cbd5e1;
+
+            font-size: 14px;
+        }
+
+
+        .subscription-plans {
+
+            display: grid;
+
+            grid-template-columns:
+                repeat(3, 1fr);
+
+            gap: 18px;
+        }
+
+
+        .plan {
+
+            border: 1px solid #d6c54c;
+
+            border-radius: 16px;
+
+            padding: 20px;
+
+            transition: 0.3s;
+        }
+
+
+        .plan:hover {
+
+            transform: translateY(-5px);
+
+            box-shadow:
+                0 10px 25px rgba(241, 216, 91, 0.2);
+        }
+
+
+        .plan.premium {
+
+            background: #f1d85b;
+
+            color: #111;
+
+            border: none;
+        }
+
+
+        .plan h2 {
+
+            text-align: center;
+
+            font-size: 21px;
+
+            margin-bottom: 10px;
+        }
+
+
+        .plan-price {
+
+            text-align: center;
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+            margin-bottom: 15px;
+        }
+
+
+        .plan ul {
+
+            list-style: none;
+
+            padding: 0;
+
+            margin: 0;
+        }
+
+
+        .plan li {
+
+            margin: 7px 0;
+
+            font-size: 14px;
+
+            color: #cbd5e1;
+        }
+
+
+        .plan.premium li {
+
+            color: #111;
+        }
+
+
+        .select-plan {
+
+            display: block;
+
+            width: 100%;
+
+            margin-top: 16px;
+
+            padding: 10px;
+
+            border: none;
+
+            border-radius: 7px;
+
+            background: #334155;
+
+            color: white;
+
+            cursor: pointer;
+
+            font-size: 14px;
+        }
+
+
+        .select-plan:hover {
+
+            background: #ff4444;
+        }
+
+
+        .plan.premium .select-plan {
+
+            background: #1b2733;
+
+            color: #f1d85b;
+        }
+
+
+        .payment-options {
+
+            display: flex;
+
+            justify-content: center;
+
+            gap: 12px;
+
+            margin-top: 22px;
+        }
+
+
+        .payment-button {
+
+            width: 210px;
+
+            padding: 11px 15px;
+
+            border-radius: 25px;
+
+            border: 1px solid #f1d85b;
+
+            background: transparent;
+
+            color: #f1d85b;
+
+            font-size: 15px;
+
+            cursor: pointer;
+        }
+
+
+        .payment-button.active {
+
+            background: #f1d85b;
+
+            color: #111;
+        }
+
+
+        .saving-text {
+
+            text-align: center;
+
+            color: #94a3b8;
+
+            font-size: 12px;
+
+            margin-top: 7px;
+        }
+
+
+        .subscription-message {
+
+            display: none;
+
+            text-align: center;
+
+            margin-top: 15px;
+
+            padding: 10px;
+
+            border-radius: 8px;
+
+            background: #166534;
+
+            color: white;
+
+            font-size: 14px;
+        }
+
+
+        /* =====================================================
+           RESPONSIVE
+        ===================================================== */
+
+        @media (max-width: 900px) {
+
+            .movies {
+
+                grid-template-columns:
+                    repeat(2, 1fr);
+            }
+
+            .subscription-plans {
+
+                grid-template-columns: 1fr;
+            }
+
+            .subscription-box {
+
+                max-height: 90vh;
+
+                overflow-y: auto;
+            }
+        }
+
+
+        @media (max-width: 600px) {
+
+            nav {
+
+                padding: 18px 20px;
+            }
+
+
+            .logo {
+
+                font-size: 22px;
+            }
+
+
+            .hero {
+
+                flex-direction: column;
+
+                align-items: flex-start;
+
+                padding: 30px 20px;
+
+                gap: 25px;
+            }
+
+
+            .hero h1 {
+
+                font-size: 30px;
+            }
+
+
+            .section {
+
+                padding: 30px 20px;
+            }
+
+
+            .movies {
+
+                grid-template-columns: 1fr;
+            }
+
+
+            .profile-popup,
+            .settings-popup {
+
+                width: 300px;
+
+                right: -5px;
+            }
+
+
+            .auth-box {
+
+                padding: 22px 20px;
+            }
+
+
+            .payment-options {
+
+                flex-direction: column;
+            }
+
+
+            .payment-button {
+
+                width: 100%;
+            }
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     REGISTRATION PAGE
+========================================================= -->
+
+<div
+    id="registerPage"
+    class="page active"
+>
+
+    <div class="auth-page">
+
+        <div class="auth-box">
+
+            <h1>
+                🎬 <span>Movie</span>Book
+            </h1>
+
+            <p class="auth-subtitle">
+                Create your account and start booking movies
+            </p>
+
+
+            <form
+                onsubmit="registerUser(event)"
+            >
+
+                <!-- NAME -->
+
+                <div class="input-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="registerName"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label>
+                        Email Address
+                    </label>
+
+                    <input
+                        type="email"
+                        id="registerEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- MOBILE -->
+
+                <div class="input-group">
+
+                    <label>
+                        Mobile Number
+                    </label>
+
+                    <input
+                        type="tel"
+                        id="registerMobile"
+                        placeholder="Enter your mobile number"
+                        maxlength="10"
+                        pattern="[0-9]{10}"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="registerPassword"
+                            placeholder="Create a password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="toggleRegisterPassword()"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div class="input-group">
+
+                    <label>
+                        Confirm Password
+                    </label>
+
+                    <input
+                        type="password"
+                        id="confirmPassword"
+                        placeholder="Confirm your password"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- TERMS -->
+
+                <div class="terms">
+
+                    <input
+                        type="checkbox"
+                        id="terms"
+                        required
+                    >
+
+                    <label for="terms">
+
+                        I agree to the
+                        <a href="#">
+                            Terms & Conditions
+                        </a>
+                        and Privacy Policy.
+
+                    </label>
+
+                </div>
+
+
+                <!-- REGISTER -->
+
+                <button
+                    type="submit"
+                    class="auth-btn"
+                >
+                    Create Account
+                </button>
+
+            </form>
+
+
+            <div class="auth-link">
+
+                Already have an account?
+
+                <a onclick="showLoginPage()">
+                    Login
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     LOGIN PAGE
+========================================================= -->
+
+<div
+    id="loginPage"
+    class="page"
+>
+
+    <div class="auth-page">
+
+        <div class="auth-box">
+
+            <h1>
+                🎬 <span>Movie</span>Book
+            </h1>
+
+            <h2 class="login-heading">
+                <u>Login</u>
+            </h2>
+
+
+            <form
+                id="loginForm"
+                onsubmit="loginUser(event)"
+            >
+
+                <!-- NAME -->
+
+                <div class="input-group">
+
+                    <label>
+                        Full Name
+                    </label>
+
+                    <input
+                        type="text"
+                        id="loginName"
+                        placeholder="Enter your name"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- EMAIL -->
+
+                <div class="input-group">
+
+                    <label>
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        id="loginEmail"
+                        placeholder="Enter your email"
+                        required
+                    >
+
+                </div>
+
+
+                <!-- PASSWORD -->
+
+                <div class="input-group">
+
+                    <label>
+                        Password
+                    </label>
+
+                    <div class="password-box">
+
+                        <input
+                            type="password"
+                            id="loginPassword"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="show-password"
+                            onclick="toggleLoginPassword()"
+                        >
+                            Show
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    type="submit"
+                    class="auth-btn"
+                >
+                    Login
+                </button>
+
+            </form>
+
+
+            <div class="auth-link">
+
+                Don't have an account?
+
+                <a onclick="showRegisterPage()">
+                    Register
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     LOGIN SUCCESS POPUP
+========================================================= -->
+
+<div
+    class="popup"
+    id="successPopup"
+>
+
+    <div class="popup-content">
+
+        <div class="icon success">
+            ✔
+        </div>
+
+        <h1 style="color:green;">
+            Login Successful
+        </h1>
+
+        <h2 id="welcome">
+        </h2>
+
+        <p>
+            You have logged in successfully.
+        </p>
+
+        <button
+            class="popup-btn"
+            onclick="goToDashboard()"
+        >
+            Go to Dashboard
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     LOGIN FAILED POPUP
+========================================================= -->
+
+<div
+    class="popup"
+    id="failPopup"
+>
+
+    <div class="popup-content">
+
+        <div class="icon fail">
+            ❌
+        </div>
+
+        <h1 style="color:#d32f2f;">
+            Login Failed
+        </h1>
+
+        <p>
+            Incorrect email or password.
+        </p>
+
+        <p>
+            Please check your details and try again.
+        </p>
+
+        <button
+            class="popup-btn"
+            onclick="closeFail()"
+        >
+            Try Again
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     REGISTRATION SUCCESS POPUP
+========================================================= -->
+
+<div
+    class="popup"
+    id="registrationPopup"
+>
+
+    <div class="popup-content">
+
+        <div class="icon success">
+            ✔
+        </div>
+
+        <h1 style="color:green;">
+            Registration Successful
+        </h1>
+
+        <p>
+            Your MovieBook account has been created successfully.
+        </p>
+
+        <button
+            class="popup-btn"
+            onclick="goToLoginAfterRegistration()"
+        >
+            Go to Login
+        </button>
+
+    </div>
+
+</div>
+
+
+
+<!-- =========================================================
+     DASHBOARD
+========================================================= -->
+
+<div
+    id="dashboardPage"
+    class="page"
+>
+
+
+    <!-- NAVBAR -->
+
+    <nav>
+
+        <div class="logo">
+            🎬 MovieBook
+        </div>
+
+
+        <div class="profile-container">
+
+            <!-- MENU BUTTON -->
+
+            <button
+                class="profile"
+                onclick="toggleProfile(event)"
+            >
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+
+            <!-- PROFILE POPUP -->
+
+            <div
+                class="profile-popup"
+                id="profilePopup"
+            >
+
+                <div class="profile-header">
+
+                    <img
+                        src="https://i.pravatar.cc/150?img=12"
+                        alt="Profile"
+                    >
+
+                    <h2 id="profileName">
+                        User
+                    </h2>
+
+                    <p id="profileMembership">
+                        MovieBook Member
+                    </p>
+
+                </div>
+
+
+                <div class="menu">
+
+                    <!-- SUBSCRIPTION -->
+
+                    <a
+                        href="#"
+                        onclick="toggleSubscription(event)"
+                    >
+
+                        <span>
+                            💳 Subscription
+                        </span>
+
+                        <span>
+                            ›
+                        </span>
+
+                    </a>
+
+
+                    <!-- SETTINGS -->
+
+                    <a
+                        href="#"
+                        onclick="toggleSettings(event)"
+                    >
+
+                        <span>
+                            ⚙️ Settings
+                        </span>
+
+                        <span>
+                            ›
+                        </span>
+
+                    </a>
+
+
+                    <!-- LOGOUT -->
+
+                    <a
+                        href="#"
+                        class="logout"
+                        onclick="logoutUser(event)"
+                    >
+
+                        <span>
+                            🚪 Logout
+                        </span>
+
+                        <span>
+                            ›
+                        </span>
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- SETTINGS POPUP -->
+
+            <div
+                class="settings-popup"
+                id="settingsPopup"
+            >
+
+                <div class="settings-header">
+
+                    <h2>
+                        ⚙️ Settings
+                    </h2>
+
+                    <p>
+                        Manage your MovieBook preferences
+                    </p>
+
+                </div>
+
+
+                <div class="settings-item">
+
+                    <div class="settings-left">
+
+                        <span class="settings-icon">
+                            🔔
+                        </span>
+
+                        <span>
+                            Notifications
+                        </span>
+
+                    </div>
+
+                    <span>
+                        ON
+                    </span>
+
+                </div>
+
+
+                <div class="settings-item">
+
+                    <div class="settings-left">
+
+                        <span class="settings-icon">
+                            🌙
+                        </span>
+
+                        <span>
+                            Dark Mode
+                        </span>
+
+                    </div>
+
+                    <span>
+                        ON
+                    </span>
+
+                </div>
+
+
+                <div class="settings-item">
+
+                    <div class="settings-left">
+
+                        <span class="settings-icon">
+                            🌐
+                        </span>
+
+                        <span>
+                            Language
+                        </span>
+
+                    </div>
+
+                    <span class="settings-arrow">
+                        ›
+                    </span>
+
+                </div>
+
+
+                <div class="settings-item">
+
+                    <div class="settings-left">
+
+                        <span class="settings-icon">
+                            ❓
+                        </span>
+
+                        <span>
+                            Help & Support
+                        </span>
+
+                    </div>
+
+                    <span class="settings-arrow">
+                        ›
+                    </span>
+
+                </div>
+
+
+                <button
+                    class="settings-close"
+                    onclick="closeSettings()"
+                >
+                    Close
+                </button>
+
+            </div>
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- HERO -->
+
+    <div class="hero">
+
+        <div>
+
+            <h1>
+                Welcome Back 👋
+                <span id="dashboardName"></span>
+            </h1>
+
+            <p>
+                Book your favourite movies with just one click.
+            </p>
+
+            <button
+                onclick="scrollToMovies()"
+            >
+                Book Movie
+            </button>
+
+        </div>
+
+
+        <div class="hero-right">
+
+            <h2>
+                🍿 Enjoy the Latest Blockbusters
+            </h2>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- MOVIES -->
+
+    <div
+        class="section"
+        id="moviesSection"
+    >
+
+        <h2>
+            🎥 Ongoing & Upcoming Movies
+        </h2>
+
+
+        <div class="movies">
+
+
+            <!-- SPIDER-MAN -->
+
+            <div class="movie">
+
+                <img
+                    src="images/spiderman-brand-new-day.jpg"
+                    alt="Spider-Man: Brand New Day"
+                >
+
+                <div class="movie-info">
+
+                    <h3>
+                        Spider-Man: Brand New Day
+                    </h3>
+
+                    <p>
+                        ⭐ 9.2/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt22084616/"
+                        target="_blank"
+                        class="info-btn"
+                    >
+                        Info..
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PARADISE -->
+
+            <div class="movie">
+
+                <img
+                    src="images/paradise.jpg"
+                    alt="Paradise"
+                >
+
+                <div class="movie-info">
+
+                    <h3>
+                        Paradise
+                    </h3>
+
+                    <p>
+                        ⭐ 8.9/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt31969655/"
+                        target="_blank"
+                        class="info-btn"
+                    >
+                        Info..
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- JANA NAYAGAN -->
+
+            <div class="movie">
+
+                <img
+                    src="images/jana-nayagan.jpg"
+                    alt="Jana Nayagan"
+                >
+
+                <div class="movie-info">
+
+                    <h3>
+                        Jana Nayagan
+                    </h3>
+
+                    <p>
+                        ⭐ 9.5/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt33379543/"
+                        target="_blank"
+                        class="info-btn"
+                    >
+                        Info..
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- TOXIC -->
+
+            <div class="movie">
+
+                <img
+                    src="images/toxic.jpg"
+                    alt="Toxic"
+                >
+
+                <div class="movie-info">
+
+                    <h3>
+                        Toxic
+                    </h3>
+
+                    <p>
+                        ⭐ 9.0/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt27530512/"
+                        target="_blank"
+                        class="info-btn"
+                    >
+                        Info..
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- PANCHATANTRA -->
+
+            <div class="movie">
+
+                <img
+                    src="images/Panchatantra.jpg"
+                    alt="Panchatantra"
+                >
+
+                <div class="movie-info">
+
+                    <h3>
+                        Panchatantra
+                    </h3>
+
+                    <p>
+                        ⭐ 9.0/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt8490534/"
+                        target="_blank"
+                        class="info-btn"
+                    >
+                        Info..
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 45 -->
+
+            <div class="movie">
+
+                <img
+                    src="images/45.jpg"
+                    alt="45"
+                >
+
+                <div class="movie-info">
+
+                    <h3>
+                        45
+                    </h3>
+
+                    <p>
+                        ⭐ 9.0/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt27263807/"
+                        target="_blank"
+                        class="info-btn"
+                    >
+                        Info..
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- KARAVALI -->
+
+            <div class="movie">
+
+                <img
+                    src="images/Karavali.jpg"
+                    alt="Karavali"
+                >
+
+                <div class="movie-info">
+
+                    <h3>
+                        Karavali
+                    </h3>
+
+                    <p>
+                        ⭐ 9.0/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt29521397/"
+                        target="_blank"
+                        class="info-btn"
+                    >
+                        Info..
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- LANDLORD -->
+
+            <div class="movie">
+
+                <img
+                    src="images/landlord.jpg"
+                    alt="Landlord"
+                >
+
+                <div class="movie-info">
+
+                    <h3>
+                        Landlord
+                    </h3>
+
+                    <p>
+                        ⭐ 9.0/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt35509393/"
+                        target="_blank"
+                        class="info-btn"
+                    >
+                        Info..
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        © 2026 MovieBook Dashboard |
+        Movie Ticket Booking System
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         SUBSCRIPTION POPUP
+    ===================================================== -->
+
+    <div
+        class="subscription-popup"
+        id="subscriptionPopup"
+        onclick="closeSubscription()"
+    >
+
+        <div
+            class="subscription-box"
+            onclick="event.stopPropagation()"
+        >
+
+            <button
+                class="subscription-close"
+                onclick="closeSubscription()"
+            >
+                ×
+            </button>
+
+
+            <div class="subscription-title">
+
+                <h1>
+                    Choose Your Subscription
+                </h1>
+
+                <p>
+                    Enjoy more movies and premium benefits with MovieBook
+                </p>
+
+            </div>
+
+
+            <div class="subscription-plans">
+
+
+                <!-- BASIC -->
+
+                <div class="plan">
+
+                    <h2>
+                        Basic
+                    </h2>
+
+                    <div class="plan-price">
+                        ₹159/Monthly
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            - 1 seat
+                        </li>
+
+                        <li>
+                            - Good video quality
+                        </li>
+
+                        <li>
+                            - Standard movie booking
+                        </li>
+
+                        <li>
+                            - Regular offers
+                        </li>
+
+                    </ul>
+
+                    <button
+                        class="select-plan"
+                        onclick="selectPlan('Basic')"
+                    >
+                        Select Basic
+                    </button>
+
+                </div>
+
+
+                <!-- PREMIUM -->
+
+                <div class="plan premium">
+
+                    <h2>
+                        Premium
+                    </h2>
+
+                    <div class="plan-price">
+                        ₹259/Monthly
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            - 4 seats
+                        </li>
+
+                        <li>
+                            - 4K UHD movie quality
+                        </li>
+
+                        <li>
+                            - No ads
+                        </li>
+
+                        <li>
+                            - Early booking access
+                        </li>
+
+                        <li>
+                            - Premium offers
+                        </li>
+
+                        <li>
+                            - Multiple devices
+                        </li>
+
+                    </ul>
+
+                    <button
+                        class="select-plan"
+                        onclick="selectPlan('Premium')"
+                    >
+                        Select Premium
+                    </button>
+
+                </div>
+
+
+                <!-- FAMILY -->
+
+                <div class="plan">
+
+                    <h2>
+                        Family
+                    </h2>
+
+                    <div class="plan-price">
+                        ₹359/Monthly
+                    </div>
+
+                    <ul>
+
+                        <li>
+                            - 6 seats
+                        </li>
+
+                        <li>
+                            - 4K UHD movie quality
+                        </li>
+
+                        <li>
+                            - No ads
+                        </li>
+
+                        <li>
+                            - Family booking
+                        </li>
+
+                        <li>
+                            - Premium offers
+                        </li>
+
+                        <li>
+                            - Multiple devices
+                        </li>
+
+                    </ul>
+
+                    <button
+                        class="select-plan"
+                        onclick="selectPlan('Family')"
+                    >
+                        Select Family
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="payment-options">
+
+                <button
+                    class="payment-button active"
+                    onclick="selectPayment(this)"
+                >
+                    Pay Monthly
+                </button>
+
+                <button
+                    class="payment-button"
+                    onclick="selectPayment(this)"
+                >
+                    Pay Yearly
+                </button>
+
+            </div>
+
+
+            <p class="saving-text">
+                Pay yearly and save 30%
+            </p>
+
+
+            <div
+                class="subscription-message"
+                id="subscriptionMessage"
+            >
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<script>
+
+    /* =========================================================
+       PAGE FUNCTIONS
+    ========================================================= */
+
+
+    function showRegisterPage() {
+
+        document
+            .getElementById("loginPage")
+            .classList.remove("active");
+
+        document
+            .getElementById("registerPage")
+            .classList.add("active");
+
+    }
+
+
+    function showLoginPage() {
+
+        document
+            .getElementById("registerPage")
+            .classList.remove("active");
+
+        document
+            .getElementById("loginPage")
+            .classList.add("active");
+
+    }
+
+
+
+    /* =========================================================
+       PASSWORD SHOW / HIDE
+    ========================================================= */
+
+
+    function toggleRegisterPassword() {
+
+        const password =
+            document.getElementById("registerPassword");
+
+        const button =
+            event.target;
+
+        if (password.type === "password") {
+
+            password.type = "text";
+
+            button.textContent = "Hide";
+
+        } else {
+
+            password.type = "password";
+
+            button.textContent = "Show";
+
+        }
+
+    }
+
+
+    function toggleLoginPassword() {
+
+        const password =
+            document.getElementById("loginPassword");
+
+        const button =
+            event.target;
+
+        if (password.type === "password") {
+
+            password.type = "text";
+
+            button.textContent = "Hide";
+
+        } else {
+
+            password.type = "password";
+
+            button.textContent = "Show";
+
+        }
+
+    }
+
+
+
+    /* =========================================================
+       REGISTRATION
+    ========================================================= */
+
+
+    function registerUser(event) {
+
+        event.preventDefault();
+
+
+        const name =
+            document
+                .getElementById("registerName")
+                .value
+                .trim();
+
+
+        const email =
+            document
+                .getElementById("registerEmail")
+                .value
+                .trim();
+
+
+        const mobile =
+            document
+                .getElementById("registerMobile")
+                .value
+                .trim();
+
+
+        const password =
+            document
+                .getElementById("registerPassword")
+                .value;
+
+
+        const confirmPassword =
+            document
+                .getElementById("confirmPassword")
+                .value;
+
+
+        const terms =
+            document.getElementById("terms");
+
+
+        /* CHECK TERMS */
+
+        if (!terms.checked) {
+
+            alert(
+                "⚠️ Please accept the Terms & Conditions and Privacy Policy."
+            );
+
+            return;
+        }
+
+
+        /* CHECK PASSWORD */
+
+        if (password !== confirmPassword) {
+
+            alert(
+                "❌ Passwords do not match!"
+            );
+
+            return;
+        }
+
+
+        /* CHECK EXISTING USER */
+
+        const existingUser =
+            JSON.parse(
+                localStorage.getItem("registeredUser")
+            );
+
+
+        if (
+            existingUser &&
+            existingUser.email.toLowerCase()
+            ===
+            email.toLowerCase()
+        ) {
+
+            alert(
+                "⚠️ An account with this email already exists!"
+            );
+
+            return;
+        }
+
+
+        /* CREATE USER */
+
+        const user = {
+
+               name,
+
+            email: email,
+
+            mobile: mobile,
+
+            password: password
+
+        };
+
+
+        /* SAVE USER */
+
+        localStorage.setItem(
+            "registeredUser",
+            JSON.stringify(user)
+        );
+
+
+        /* SHOW SUCCESS */
+
+        document
+            .getElementById("registrationPopup")
+            .classList.add("show");
+
+    }
+
+
+
+    /* =========================================================
+       REGISTRATION SUCCESS → LOGIN
+    ========================================================= */
+
+
+    function goToLoginAfterRegistration() {
+
+        document
+            .getElementById("registrationPopup")
+            .classList.remove("show");
+
+
+        document
+            .getElementById("registerPage")
+            .classList.remove("active");
+
+
+        document
+            .getElementById("loginPage")
+            .classList.add("active");
+
+
+        /* CLEAR REGISTER FORM */
+
+        document
+            .querySelector("#registerPage form")
+            .reset();
+
+    }
+
+
+
+    /* =========================================================
+       LOGIN
+    ========================================================= */
+
+
+    function loginUser(event) {
+
+        event.preventDefault();
+
+
+        const name =
+            document
+                .getElementById("loginName")
+                .value
+                .trim();
+
+
+        const email =
+            document
+                .getElementById("loginEmail")
+                .value
+                .trim();
+
+
+        const password =
+            document
+                .getElementById("loginPassword")
+                .value;
+
+
+        /* GET REGISTERED USER */
+
+        const registeredUser =
+            JSON.parse(
+                localStorage.getItem("registeredUser")
+            );
+
+
+        /* NO ACCOUNT */
+
+        if (!registeredUser) {
+
+            alert(
+                "⚠️ No registered account found. Please register first."
+            );
+
+            return;
+        }
+
+
+        /* CHECK DETAILS */
+
+        const validName =
+            registeredUser.name.toLowerCase()
+            ===
+            name.toLowerCase();
+
+
+        const validEmail =
+            registeredUser.email.toLowerCase()
+            ===
+            email.toLowerCase();
+
+
+        const validPassword =
+            registeredUser.password
+            ===
+            password;
+
+
+        /* LOGIN SUCCESS */
+
+        if (
+            validName &&
+            validEmail &&
+            validPassword
+        ) {
+
+            /* SAVE CURRENT LOGIN */
+
+            localStorage.setItem(
+                "currentUser",
+                JSON.stringify(registeredUser)
+            );
+
+
+            /* WELCOME MESSAGE */
+
+            document
+                .getElementById("welcome")
+                .textContent =
+                "Welcome, " + registeredUser.name + "!";
+
+
+            /* SHOW SUCCESS POPUP */
+
+            document
+                .getElementById("successPopup")
+                .classList.add("show");
+
+        }
+
+        else {
+
+            /* SHOW FAIL POPUP */
+
+            document
+                .getElementById("failPopup")
+                .classList.add("show");
+
+        }
+
+    }
+
+
+
+    /* =========================================================
+       LOGIN FAILED
+    ========================================================= */
+
+
+    function closeFail() {
+
+        document
+            .getElementById("failPopup")
+            .classList.remove("show");
+
+    }
+
+
+
+    /* =========================================================
+       GO TO DASHBOARD
+    ========================================================= */
+
+
+    function goToDashboard() {
+
+        document
+            .getElementById("successPopup")
+            .classList.remove("show");
+
+
+        document
+            .getElementById("loginPage")
+            .classList.remove("active");
+
+
+        document
+            .getElementById("dashboardPage")
+            .classList.add("active");
+
+
+        loadUserData();
+
+    }
+
+
+
+    /* =========================================================
+       LOAD LOGGED-IN USER
+    ========================================================= */
+
+
+    function loadUserData() {
+
+        const currentUser =
+            JSON.parse(
+                localStorage.getItem("currentUser")
+            );
+
+
+        if (!currentUser) {
+
+            showLoginPage();
+
+            return;
+        }
+
+
+        /* DASHBOARD NAME */
+
+        document
+            .getElementById("dashboardName")
+            .textContent =
+            currentUser.name;
+
+
+        /* PROFILE NAME */
+
+        document
+            .getElementById("profileName")
+            .textContent =
+            currentUser.name;
+
+    }
+
+
+
+    /* =========================================================
+       PROFILE POPUP
+    ========================================================= */
+
+
+    function toggleProfile(event) {
+
+        event.stopPropagation();
+
+
+        const profile =
+            document.getElementById("profilePopup");
+
+
+        const settings =
+            document.getElementById("settingsPopup");
+
+
+        settings.classList.remove("show");
+
+
+        profile.classList.toggle("show");
+
+    }
+
+
+
+    /* =========================================================
+       SETTINGS
+    ========================================================= */
+
+
+    function toggleSettings(event) {
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+
+        const profile =
+            document.getElementById("profilePopup");
+
+
+        const settings =
+            document.getElementById("settingsPopup");
+
+
+        profile.classList.remove("show");
+
+
+        settings.classList.toggle("show");
+
+    }
+
+
+    function closeSettings() {
+
+        document
+            .getElementById("settingsPopup")
+            .classList.remove("show");
+
+    }
+
+
+
+    /* =========================================================
+       SUBSCRIPTION
+    ========================================================= */
+
+
+    function toggleSubscription(event) {
+
+        event.preventDefault();
+
+        event.stopPropagation();
+
+
+        document
+            .getElementById("profilePopup")
+            .classList.remove("show");
+
+
+        document
+            .getElementById("settingsPopup")
+            .classList.remove("show");
+
+
+        document
+            .getElementById("subscriptionPopup")
+            .classList.add("show");
+
+    }
+
+
+    function closeSubscription() {
+
+        document
+            .getElementById("subscriptionPopup")
+            .classList.remove("show");
+
+    }
+
+
+
+    /* =========================================================
+       SELECT PAYMENT
+    ========================================================= */
+
+
+    function selectPayment(button) {
+
+        const buttons =
+            document.querySelectorAll(
+                ".payment-button"
+            );
+
+
+        buttons.forEach(function(btn) {
+
+            btn.classList.remove("active");
+
+        });
+
+
+        button.classList.add("active");
+
+    }
+
+
+
+    /* =========================================================
+       SELECT SUBSCRIPTION
+    ========================================================= */
+
+
+    function selectPlan(planName) {
+
+        const message =
+            document.getElementById(
+                "subscriptionMessage"
+            );
+
+
+        message.innerHTML =
+            "🎉 You selected the " +
+            planName +
+            " subscription.";
+
+
+        message.style.display = "block";
+
+    }
+
+
+
+    /* =========================================================
+       LOGOUT
+    ========================================================= */
+
+
+    function logoutUser(event) {
+
+        event.preventDefault();
+
+
+        /* REMOVE CURRENT LOGIN */
+
+        localStorage.removeItem(
+            "currentUser"
+        );
+
+
+        /* CLOSE POPUPS */
+
+        document
+            .getElementById("profilePopup")
+            .classList.remove("show");
+
+
+        document
+            .getElementById("settingsPopup")
+            .classList.remove("show");
+
+
+        /* GO TO LOGIN */
+
+        document
+            .getElementById("dashboardPage")
+            .classList.remove("active");
+
+
+        document
+            .getElementById("loginPage")
+            .classList.add("active");
+
+
+        /* CLEAR LOGIN FORM */
+
+        document
+            .getElementById("loginForm")
+            .reset();
+
+    }
+
+
+
+    /* =========================================================
+       BOOK MOVIE BUTTON
+    ========================================================= */
+
+
+    function scrollToMovies() {
+
+        document
+            .getElementById("moviesSection")
+            .scrollIntoView({
+                behavior: "smooth"
+            });
+
+    }
+
+
+
+    /* =========================================================
+       CLOSE PROFILE / SETTINGS WHEN CLICKING OUTSIDE
+    ========================================================= */
+
+
+    document.addEventListener(
+        "click",
+        function(event) {
+
+            const container =
+                document.querySelector(
+                    ".profile-container"
+                );
+
+
+            if (
+                container &&
+                !container.contains(event.target)
+            ) {
+
+                document
+                    .getElementById("profilePopup")
+                    .classList.remove("show");
+
+
+                document
+                    .getElementById("settingsPopup")
+                    .classList.remove("show");
+
+            }
+
+        }
+    );
+
+
+
+    /* =========================================================
+       CHECK LOGIN WHEN PAGE LOADS
+    ========================================================= */
+
+
+    window.addEventListener(
+        "load",
+        function() {
+
+            const currentUser =
+                localStorage.getItem(
+                    "currentUser"
+                );
+
+
+            if (currentUser) {
+
+                document
+                    .getElementById("registerPage")
+                    .classList.remove("active");
+
+
+                document
+                    .getElementById("loginPage")
+                    .classList.remove("active");
+
+
+                document
+                    .getElementById("dashboardPage")
+                    .classList.add("active");
+
+
+                loadUserData();
+
+            }
+
+        }
+    );
+
+</script>
+
+
+</body>
+
+</html>

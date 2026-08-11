@@ -1,0 +1,1702 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Movie Booking Dashboard</title>
+
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            font-family:Arial, Helvetica, sans-serif;
+        }
+
+
+        body{
+            background:#0f172a;
+            color:white;
+        }
+
+
+        /* ================= PROFILE CONTAINER ================= */
+
+        .profile-container{
+            position:relative;
+            display:inline-block;
+        }
+
+
+        /* ================= PROFILE POPUP ================= */
+
+        .profile-popup{
+            position:absolute;
+            top:55px;
+            right:0;
+            width:320px;
+            background:#6d7b8f;
+            border-radius:18px;
+            overflow:hidden;
+            display:none;
+            box-shadow:0 12px 25px rgba(0,0,0,.4);
+            z-index:1000;
+        }
+
+
+        .profile-header{
+            background:#f5f4f4;
+            padding:30px 20px;
+            text-align:center;
+            color:rgb(0,0,0);
+        }
+
+
+        .profile-header img{
+            width:90px;
+            height:90px;
+            border-radius:50%;
+            border:4px solid white;
+            object-fit:cover;
+            margin-bottom:12px;
+        }
+
+
+        .profile-header h2{
+            margin-bottom:5px;
+        }
+
+
+        .profile-header p{
+            font-size:16px;
+        }
+
+
+        /* ================= PROFILE MENU ================= */
+
+        .menu a{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 22px;
+            text-decoration:none;
+            color:white;
+            font-size:18px;
+            transition:.3s;
+        }
+
+
+        .menu a:hover{
+            background:#374151;
+        }
+
+
+        .logout{
+            color:#ffb3b3;
+        }
+
+
+        /* ================= NAVBAR ================= */
+
+        nav{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:18px 50px;
+            background:#1e293b;
+        }
+
+
+        .logo{
+            font-size:28px;
+            font-weight:bold;
+            color:#ff4444;
+        }
+
+
+        nav ul{
+            display:flex;
+            list-style:none;
+            gap:25px;
+        }
+
+
+        nav ul li{
+            cursor:pointer;
+        }
+
+
+        /* ================= PROFILE BUTTON ================= */
+
+        .profile{
+            background:#569ac2;
+            color:#050505;
+            width:45px;
+            height:45px;
+            border:none;
+            border-radius:50%;
+            cursor:pointer;
+            font-size:22px;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+        }
+
+
+        .profile:hover{
+            background:#3b82f6;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:40px 60px;
+        }
+
+
+        .hero h1{
+            font-size:40px;
+        }
+
+
+        .hero p{
+            color:#cbd5e1;
+            margin-top:10px;
+        }
+
+
+        .hero button{
+            margin-top:20px;
+            padding:12px 25px;
+            border:none;
+            background:#ff4444;
+            color:white;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+
+        /* ================= CARDS ================= */
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:20px;
+            padding:0 60px;
+        }
+
+
+        .card{
+            background:#1e293b;
+            padding:25px;
+            border-radius:12px;
+            text-align:center;
+        }
+
+
+        .card h2{
+            color:#ff4444;
+            margin-bottom:10px;
+        }
+
+
+        .card p{
+            font-size:30px;
+            font-weight:bold;
+        }
+
+
+        /* ================= MOVIES ================= */
+
+        .section{
+            padding:40px 60px;
+        }
+
+
+        .section h2{
+            margin-bottom:20px;
+        }
+
+
+        .movies{
+            display:grid;
+            grid-template-columns:repeat(4,1fr);
+            gap:20px;
+        }
+
+
+        .movie{
+            background:#1e293b;
+            border-radius:12px;
+            overflow:hidden;
+        }
+
+
+        .movie img{
+            width:100%;
+            height:260px;
+            object-fit:cover;
+        }
+
+
+        .movie-info{
+            padding:15px;
+        }
+
+
+        .movie h3{
+            margin-bottom:8px;
+        }
+
+
+        .movie p{
+            color:#cbd5e1;
+            margin-bottom:10px;
+        }
+
+
+        .movie button{
+            width:100%;
+            padding:10px;
+            border:none;
+            background:#ff4444;
+            color:white;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+
+        .info-btn{
+            display:block;
+            width:100%;
+            padding:10px;
+            background:#ff4444;
+            color:white;
+            text-decoration:none;
+            text-align:center;
+            border-radius:6px;
+            transition:.3s;
+        }
+
+
+        .info-btn:hover{
+            background:#d62828;
+        }
+
+
+        /* ================= BOOKING TABLE ================= */
+
+        table{
+            width:100%;
+            border-collapse:collapse;
+        }
+
+
+        th,td{
+            padding:15px;
+            text-align:left;
+        }
+
+
+        th{
+            background:#ff4444;
+        }
+
+
+        tr:nth-child(even){
+            background:#1e293b;
+        }
+
+
+        tr:nth-child(odd){
+            background:#334155;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer{
+            text-align:center;
+            padding:20px;
+            background:#1e293b;
+            margin-top:40px;
+        }
+
+
+        /* =====================================================
+           SETTINGS POPUP
+           ===================================================== */
+
+        .settings-popup{
+            position:absolute;
+            top:55px;
+            right:0;
+            width:320px;
+            background:#ffffff;
+            color:#222;
+            border-radius:18px;
+            overflow:hidden;
+            display:none;
+            box-shadow:0 12px 25px rgba(0,0,0,.4);
+            z-index:1001;
+        }
+
+
+        /* Settings Header */
+
+        .settings-header{
+            background:#f5f4f4;
+            padding:25px 20px;
+            text-align:center;
+        }
+
+
+        .settings-header h2{
+            color:#222;
+            margin-bottom:5px;
+        }
+
+
+        .settings-header p{
+            color:#777;
+            font-size:14px;
+        }
+
+
+        /* Settings Items */
+
+        .settings-item{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            padding:17px 20px;
+            border-bottom:1px solid #ddd;
+            font-size:16px;
+        }
+
+
+        .settings-item:hover{
+            background:#f3f3f3;
+        }
+
+
+        .settings-left{
+            display:flex;
+            align-items:center;
+            gap:12px;
+        }
+
+
+        .settings-icon{
+            font-size:19px;
+            color:#ff4444;
+        }
+
+
+        .settings-arrow{
+            color:#777;
+            font-size:20px;
+        }
+
+
+        /* Settings Close Button */
+
+        .settings-close{
+            width:100%;
+            padding:12px;
+            border:none;
+            background:#ff4444;
+            color:white;
+            font-size:16px;
+            cursor:pointer;
+        }
+
+
+        .settings-close:hover{
+            background:#d62828;
+        }
+
+
+        /* =====================================================
+           OLD POPUP
+           ===================================================== */
+
+        .popup{
+            position:fixed;
+            top:0;
+            left:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,.6);
+            display:none;
+            justify-content:center;
+            align-items:center;
+            z-index:1000;
+        }
+
+
+        .popup-content{
+            width:380px;
+            background:#fff;
+            color:#000;
+            border-radius:15px;
+            padding:25px;
+            position:relative;
+        }
+
+
+        .close-btn{
+            position:absolute;
+            top:15px;
+            right:15px;
+            border:none;
+            background:none;
+            font-size:20px;
+            cursor:pointer;
+        }
+
+
+        .popup-content button{
+            margin-top:20px;
+            padding:10px 20px;
+            border:none;
+            background:#f8f5f5;
+            color:white;
+            border-radius:6px;
+            cursor:pointer;
+        }
+
+
+        /* =====================================================
+           SUBSCRIPTION POPUP
+           ===================================================== */
+
+        .subscription-popup{
+            position:fixed;
+            inset:0;
+            width:100%;
+            height:100%;
+            background:rgba(0,0,0,0.75);
+            display:none;
+            justify-content:center;
+            align-items:center;
+            padding:15px;
+            z-index:2000;
+        }
+
+        .subscription-box{
+            width:100%;
+            max-width:1050px;
+            background:#1b2733;
+            border-radius:20px;
+            padding:30px 35px;
+            position:relative;
+            box-shadow:0 15px 40px rgba(0,0,0,0.6);
+            max-height:none;
+            overflow:hidden;
+        }
+
+        .subscription-close{
+            position:absolute;
+            top:15px;
+            right:18px;
+            width:38px;
+            height:38px;
+            border:none;
+            border-radius:50%;
+            background:#334155;
+            color:white;
+            font-size:24px;
+            cursor:pointer;
+            transition:0.3s;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+        }
+
+        .subscription-close:hover{
+            background:#e63946;
+            transform:rotate(90deg);
+        }
+
+        .subscription-title{
+            text-align:center;
+            margin-bottom:25px;
+        }
+
+        .subscription-title h1{
+            color:#f1d85b;
+            font-size:30px;
+            margin-bottom:6px;
+        }
+
+        .subscription-title p{
+            color:#cbd5e1;
+            font-size:14px;
+        }
+
+        .subscription-plans{
+            display:grid;
+            grid-template-columns:repeat(3,1fr);
+            gap:18px;
+        }
+
+        .plan{
+            border:1px solid #d6c54c;
+            border-radius:16px;
+            padding:20px;
+            min-height:0;
+            transition:0.3s;
+        }
+
+        .plan:hover{
+            transform:translateY(-5px);
+            box-shadow:0 10px 25px rgba(241,216,91,0.2);
+        }
+
+        .plan.premium{
+            background:#f1d85b;
+            color:#111;
+            border:none;
+        }
+
+        .plan h2{
+            text-align:center;
+            font-size:21px;
+            margin-bottom:10px;
+        }
+
+        .plan-price{
+            text-align:center;
+            font-size:24px;
+            font-weight:bold;
+            margin-bottom:15px;
+        }
+
+        .plan ul{
+            list-style:none;
+            padding:0;
+            margin:0;
+        }
+
+        .plan li{
+            margin:7px 0;
+            font-size:14px;
+            color:#cbd5e1;
+        }
+
+        .plan.premium li{
+            color:#111;
+        }
+
+        .select-plan{
+            display:block;
+            width:100%;
+            margin-top:16px;
+            padding:10px;
+            border:none;
+            border-radius:7px;
+            background:#334155;
+            color:white;
+            cursor:pointer;
+            font-size:14px;
+            transition:0.3s;
+        }
+
+        .select-plan:hover{
+            background:#ff4444;
+        }
+
+        .plan.premium .select-plan{
+            background:#1b2733;
+            color:#f1d85b;
+        }
+
+        .plan.premium .select-plan:hover{
+            background:#111827;
+        }
+
+        .payment-options{
+            display:flex;
+            justify-content:center;
+            gap:12px;
+            margin-top:22px;
+            flex-wrap:nowrap;
+        }
+
+        .payment-button{
+            width:210px;
+            padding:11px 15px;
+            border-radius:25px;
+            border:1px solid #f1d85b;
+            background:transparent;
+            color:#f1d85b;
+            font-size:15px;
+            cursor:pointer;
+            transition:0.3s;
+        }
+
+        .payment-button:hover{
+            background:#f1d85b;
+            color:#111;
+        }
+
+        .payment-button.active{
+            background:#f1d85b;
+            color:#111;
+        }
+
+        .saving-text{
+            text-align:center;
+            color:#94a3b8;
+            font-size:12px;
+            margin-top:7px;
+        }
+
+        .subscription-message{
+            display:none;
+            text-align:center;
+            margin-top:15px;
+            padding:10px;
+            border-radius:8px;
+            background:#166534;
+            color:white;
+            font-size:14px;
+        }
+
+        /* ================= PROFILE PAGE POPUP ================= */
+
+        .profile-page-header{
+            text-align:center;
+            margin-bottom:20px;
+        }
+
+
+        .profile-page-header h2{
+            margin-bottom:5px;
+        }
+
+
+        .profile-page-header p{
+            color:gray;
+        }
+
+
+        /* ================= RESPONSIVE ================= */
+
+        @media(max-width:600px){
+
+            nav{
+                padding:18px 20px;
+            }
+
+
+            .logo{
+                font-size:22px;
+            }
+
+
+            .hero{
+                padding:30px 20px;
+            }
+
+
+            .section{
+                padding:30px 20px;
+            }
+
+
+            .movies{
+                grid-template-columns:1fr;
+            }
+
+
+            .settings-popup{
+                width:300px;
+                right:-5px;
+            }
+
+
+            .profile-popup{
+                width:300px;
+                right:-5px;
+            }
+
+            .subscription-box{
+                max-width:95%;
+                padding:25px 20px;
+            }
+
+            .subscription-title{
+                margin-bottom:18px;
+            }
+
+            .subscription-title h1{
+                font-size:24px;
+            }
+
+            .subscription-plans{
+                grid-template-columns:1fr;
+                gap:12px;
+            }
+
+            .plan{
+                padding:15px;
+            }
+
+            .plan h2{
+                margin-bottom:5px;
+            }
+
+            .plan-price{
+                margin-bottom:8px;
+            }
+
+            .plan li{
+                margin:4px 0;
+            }
+
+            .select-plan{
+                margin-top:10px;
+            }
+
+            .payment-options{
+                flex-direction:row;
+            }
+
+            .payment-button{
+                width:50%;
+            }
+
+        }
+
+    </style>
+
+
+    <script>
+
+        /* =====================================================
+           PROFILE POPUP
+           ===================================================== */
+
+        function toggleProfile(){
+
+            const popup = document.getElementById("profilePopup");
+
+            const settings =
+                document.getElementById("settingsPopup");
+
+
+            /* Close settings popup */
+
+            settings.style.display = "none";
+
+
+            /* Open / Close profile popup */
+
+            if(popup.style.display === "block"){
+
+                popup.style.display = "none";
+
+            }else{
+
+                popup.style.display = "block";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           SETTINGS POPUP
+           ===================================================== */
+
+        function toggleSettings(){
+
+            const popup =
+                document.getElementById("profilePopup");
+
+            const settings =
+                document.getElementById("settingsPopup");
+
+
+            /* Close profile popup */
+
+            popup.style.display = "none";
+
+
+            /* Open / Close settings popup */
+
+            if(settings.style.display === "block"){
+
+                settings.style.display = "none";
+
+            }else{
+
+                settings.style.display = "block";
+
+            }
+
+        }
+
+
+        /* =====================================================
+           CLOSE SETTINGS
+           ===================================================== */
+
+        function closeSettings(){
+
+            document.getElementById("settingsPopup").style.display = "none";
+
+        }
+
+
+        /* =====================================================
+           SUBSCRIPTION POPUP
+           ===================================================== */
+
+        function toggleSubscription(){
+
+            const subscription =
+                document.getElementById("subscriptionPopup");
+
+            const profile =
+                document.getElementById("profilePopup");
+
+            const settings =
+                document.getElementById("settingsPopup");
+
+            profile.style.display = "none";
+            settings.style.display = "none";
+
+            if(subscription.style.display === "flex"){
+
+                subscription.style.display = "none";
+
+            }else{
+
+                subscription.style.display = "flex";
+
+            }
+
+        }
+
+
+        function closeSubscription(){
+
+            document.getElementById("subscriptionPopup")
+                .style.display = "none";
+
+        }
+
+
+        function selectPayment(button){
+
+            const buttons =
+                document.querySelectorAll(".payment-button");
+
+            buttons.forEach(function(btn){
+
+                btn.classList.remove("active");
+
+            });
+
+            button.classList.add("active");
+
+        }
+
+
+        function selectPlan(planName){
+
+            const message =
+                document.getElementById("subscriptionMessage");
+
+            message.innerHTML =
+                "You selected the " +
+                planName +
+                " subscription.";
+
+            message.style.display = "block";
+
+        }
+
+
+        /* =====================================================
+           CLOSE POPUPS WHEN CLICKING OUTSIDE
+           ===================================================== */
+
+        document.addEventListener("click",function(e){
+
+            const container =
+                document.querySelector(".profile-container");
+
+
+            if(!container.contains(e.target)){
+
+                document.getElementById("profilePopup")
+                    .style.display = "none";
+
+                document.getElementById("settingsPopup")
+                    .style.display = "none";
+
+                document.getElementById("subscriptionPopup")
+                    .style.display = "none";
+
+            }
+
+        });
+
+
+    </script>
+
+</head>
+
+
+<body>
+
+
+    <!-- =====================================================
+         NAVBAR
+         ===================================================== -->
+
+    <nav>
+
+        <div class="logo">
+            🎬 MovieBook
+        </div>
+
+
+        <div class="profile-container">
+
+
+            <!-- MENU BUTTON -->
+
+            <button class="profile" onclick="toggleProfile()">
+
+                <i class="bi bi-list"></i>
+
+            </button>
+
+
+            <!-- =================================================
+                 PROFILE POPUP
+                 ================================================= -->
+
+            <div class="profile-popup" id="profilePopup">
+
+
+                <!-- Profile Header -->
+
+                <div class="profile-header">
+
+                    <img
+                        src="https://i.pravatar.cc/150?img=12"
+                        alt="Profile">
+
+                    <h2>
+                        Prajwal Balaji
+                    </h2>
+
+                    <p>
+                        Premium Member
+                    </p>
+
+                </div>
+
+                <!-- Profile Menu -->
+                <div class="menu">
+
+                    <!-- Subscription -->
+                    <a
+                        href="javascript:void(0);"
+                        onclick="toggleSubscription()">
+                        <span>
+                            💳 Subscription
+                        </span>
+
+                        <span>
+                            ›
+                        </span>
+                    </a> 
+
+                    <!-- SETTINGS -->
+                    <a
+                        href="javascript:void(0);"
+                        onclick="toggleSettings()">
+                        <span>
+                            ⚙️ Settings
+                        </span>
+                        <span>
+                            ›
+                        </span>
+                    </a>
+
+                    <!-- LOGOUT -->
+                    <a
+                        href="reg.html"
+                        class="logout">
+                        <span>
+                            🚪 Logout
+                        </span>
+                        <span>
+                            ›
+                        </span>
+                    </a>
+                </div>
+            </div>
+
+
+            <!-- =================================================
+                 SETTINGS POPUP
+                 ================================================= -->
+
+            <div
+                class="settings-popup"
+                id="settingsPopup">
+
+
+                <!-- Settings Header -->
+
+                <div class="settings-header">
+
+                    <h2>
+                        ⚙️ Settings
+                    </h2>
+
+                    <p>
+                        Manage your MovieBook preferences
+                    </p>
+
+                </div>
+
+
+                <!-- Notifications -->
+
+                <div class="settings-item">
+
+                    <div class="settings-left">
+
+                        <span class="settings-icon">
+                            🔔
+                        </span>
+
+                        <span>
+                            Notifications
+                        </span>
+
+                    </div>
+
+                    <span>
+                        ON
+                    </span>
+
+                </div>
+
+
+                <!-- Dark Mode -->
+
+                <div class="settings-item">
+
+                    <div class="settings-left">
+
+                        <span class="settings-icon">
+                            🌙
+                        </span>
+
+                        <span>
+                            Dark Mode
+                        </span>
+
+                    </div>
+
+                    <span>
+                        ON
+                    </span>
+
+                </div>
+
+
+                <!-- Language -->
+
+                <div class="settings-item">
+
+                    <div class="settings-left">
+
+                        <span class="settings-icon">
+                            🌐
+                        </span>
+
+                        <span>
+                            Language
+                        </span>
+
+                    </div>
+
+                    <span class="settings-arrow">
+                        ›
+                    </span>
+
+                </div>
+
+
+                <!-- Help & Support -->
+
+                <div class="settings-item">
+
+                    <div class="settings-left">
+
+                        <span class="settings-icon">
+                            ❓
+                        </span>
+
+                        <span>
+                            Help &amp; Support
+                        </span>
+
+                    </div>
+
+                    <span class="settings-arrow">
+                        ›
+                    </span>
+
+                </div>
+
+
+                <!-- Close -->
+
+                <button
+                    class="settings-close"
+                    onclick="closeSettings()">
+
+                    Close
+
+                </button>
+
+
+            </div>
+
+
+        </div>
+
+    </nav>
+
+
+
+    <!-- =====================================================
+         HERO
+         ===================================================== -->
+
+    <div class="hero">
+        <div>
+            <h1>
+                Welcome Back 👋
+            </h1>
+            <p>
+                Book your favourite movies with just one click.
+            </p>
+            <a
+                href="https://www.imcomdb./"
+                target="_blank"
+                class="info-btn">
+                Book Movie
+            </a>
+        </div>
+        <div>
+            <h2>
+                🍿 Enjoy the Latest Blockbusters
+            </h2>
+        </div>
+    </div>
+
+    <!-- =====================================================
+         MOVIES
+         ===================================================== -->
+
+    <div class="section">
+        <h2>
+            🎥 On going & Up coming movies
+        </h2>
+        <div class="movies">
+            <!-- Spider-Man -->
+            <div class="movie">
+                <img
+                    src="images/spiderman-brand-new-day.jpg"
+                    alt="Spider-Man: Brand New Day">
+                <div class="movie-info">
+                    <h3>
+                        Spider-Man: Brand New Day
+                    </h3>
+                    <p>
+                        ⭐ 9.2/10
+                    </p>
+                    <a
+                        href="https://www.imdb.com/title/tt22084616"
+                        target="_blank"
+                        class="info-btn">
+
+                        Info..
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Paradise -->
+
+            <div class="movie">
+
+                <img
+                    src="images/paradise.jpg"
+                    alt="Paradise">
+
+                <div class="movie-info">
+
+                    <h3>
+                        Paradise
+                    </h3>
+
+                    <p>
+                        ⭐ 8.9/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt31969655/"
+                        target="_blank"
+                        class="info-btn">
+
+                        Info..
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Jana Nayagan -->
+
+            <div class="movie">
+
+                <img
+                    src="images/jana-nayagan.jpg"
+                    alt="Jana Nayagan">
+
+                <div class="movie-info">
+
+                    <h3>
+                        Jana Nayagan
+                    </h3>
+
+                    <p>
+                        ⭐ 9.5/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt33379543/"
+                        target="_blank"
+                        class="info-btn">
+
+                        Info..
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Toxic -->
+
+            <div class="movie">
+
+                <img
+                    src="images/toxic.jpg"
+                    alt="Toxic">
+
+                <div class="movie-info">
+
+                    <h3>
+                        Toxic
+                    </h3>
+
+                    <p>
+                        ⭐ 9.0/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt27530512/"
+                        target="_blank"
+                        class="info-btn">
+
+                        Info..
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Panchatantra -->
+
+            <div class="movie">
+
+                <img
+                    src="images/Panchatantra.jpg"
+                    alt="Panchatantra">
+
+                <div class="movie-info">
+
+                    <h3>
+                        Panchatantra
+                    </h3>
+
+                    <p>
+                        ⭐ 9.0/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt8490534/"
+                        target="_blank"
+                        class="info-btn">
+
+                        Info..
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- 45 -->
+
+            <div class="movie">
+
+                <img
+                    src="images/45.jpg"
+                    alt="45">
+
+                <div class="movie-info">
+
+                    <h3>
+                        45
+                    </h3>
+
+                    <p>
+                        ⭐ 9.0/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt27263807/"
+                        target="_blank"
+                        class="info-btn">
+
+                        Info..
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Karavali -->
+
+            <div class="movie">
+
+                <img
+                    src="images/Karavali.jpg"
+                    alt="Karavali">
+
+                <div class="movie-info">
+
+                    <h3>
+                        Karavali
+                    </h3>
+
+                    <p>
+                        ⭐ 9.0/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt29521397/"
+                        target="_blank"
+                        class="info-btn">
+
+                        Info..
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Landlord -->
+
+            <div class="movie">
+
+                <img
+                    src="images/landlord.jpg"
+                    alt="Landlord">
+
+                <div class="movie-info">
+
+                    <h3>
+                        Landlord
+                    </h3>
+
+                    <p>
+                        ⭐ 9.0/10
+                    </p>
+
+                    <a
+                        href="https://www.imdb.com/title/tt35509393/"
+                        target="_blank"
+                        class="info-btn">
+
+                        Info..
+
+                    </a>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+
+
+    <!-- =====================================================
+         FOOTER
+         ===================================================== -->
+
+    <footer>
+
+        © 2026 MovieBook Dashboard |
+        Movie Ticket Booking System
+
+    </footer>
+
+
+
+    <!-- =====================================================
+         SUBSCRIPTION POPUP
+         ===================================================== -->
+
+    <div
+        class="subscription-popup"
+        id="subscriptionPopup"
+        onclick="closeSubscription()">
+
+        <div
+            class="subscription-box"
+            onclick="event.stopPropagation()">
+
+            <button
+                class="subscription-close"
+                onclick="closeSubscription()">
+                ×
+            </button>
+
+
+            <div class="subscription-title">
+
+                <h1>
+                    Choose Your Subscription
+                </h1>
+
+                <p>
+                    Enjoy more movies and premium benefits with MovieBook
+                </p>
+
+            </div>
+
+
+            <div class="subscription-plans">
+
+
+                <!-- BASIC -->
+
+                <div class="plan">
+
+                    <h2>Basic</h2>
+
+                    <div class="plan-price">
+                        ₹159/Monthly
+                    </div>
+
+                    <ul>
+
+                        <li>- 1 seat</li>
+
+                        <li>- Good video quality</li>
+
+                        <li>- Standard movie booking</li>
+
+                        <li>- Regular offers</li>
+
+                    </ul>
+
+                    <button
+                        class="select-plan"
+                        onclick="selectPlan('Basic')">
+
+                        Select Basic
+
+                    </button>
+
+                </div>
+
+
+                <!-- PREMIUM -->
+
+                <div class="plan premium">
+
+                    <h2>Premium</h2>
+
+                    <div class="plan-price">
+                        ₹259/Monthly
+                    </div>
+
+                    <ul>
+
+                        <li>- 4 seats</li>
+
+                        <li>- 4K UHD movie quality</li>
+
+                        <li>- No ads</li>
+
+                        <li>- Early booking access</li>
+
+                        <li>- Premium offers</li>
+
+                        <li>- Multiple devices</li>
+
+                    </ul>
+
+                    <button
+                        class="select-plan"
+                        onclick="selectPlan('Premium')">
+
+                        Select Premium
+
+                    </button>
+
+                </div>
+
+
+                <!-- FAMILY -->
+
+                <div class="plan">
+
+                    <h2>Family</h2>
+
+                    <div class="plan-price">
+                        ₹359/Monthly
+                    </div>
+
+                    <ul>
+
+                        <li>- 6 seats</li>
+
+                        <li>- 4K UHD movie quality</li>
+
+                        <li>- No ads</li>
+
+                        <li>- Family booking</li>
+
+                        <li>- Premium offers</li>
+
+                        <li>- Multiple devices</li>
+
+                    </ul>
+
+                    <button
+                        class="select-plan"
+                        onclick="selectPlan('Family')">
+
+                        Select Family
+
+                    </button>
+
+                </div>
+
+            </div>
+
+
+            <div class="payment-options">
+
+                <button
+                    class="payment-button active"
+                    onclick="selectPayment(this)">
+
+                    Pay Monthly
+
+                </button>
+
+                <button
+                    class="payment-button"
+                    onclick="selectPayment(this)">
+
+                    Pay Yearly
+
+                </button>
+
+            </div>
+
+
+            <p class="saving-text">
+                Pay yearly and save 30%
+            </p>
+
+
+            <div
+                class="subscription-message"
+                id="subscriptionMessage">
+            </div>
+        </div>
+    </div>
+    <!-- =====================================================
+         PROFILE PAGE POPUP
+         ===================================================== -->
+
+    <div
+        class="popup"
+        id="profilePagePopup">
+        <div class="popup-content">
+            <h2>
+                👤 Profile Page
+            </h2>
+            <p>
+                Welcome, Prajwal!
+            </p>
+            <p>
+                Your profile page will be available here.
+            </p>
+            <button>
+                OK
+            </button>
+        </div>
+    </div>
+</body>
+</html>
